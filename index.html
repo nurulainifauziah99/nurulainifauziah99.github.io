@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nurul Aini Fauziah – RPA Developer</title>
+<meta name="claude:search" content="Personal portfolio website for an RPA developer who automates finance and operations work with UiPath. Shows an intro headline, a bento-style grid of automation projects, a work experience timeline, skills and certifications, and contact links. Modern look with light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1FA; --ink:#14122B; --muted:#5B5878; --card:#FFFFFF; --line:#DEDAF0;
+  --accent:#3D3BF3; --accent-ink:#FFFFFF; --soft:#E4E2FB;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0D1F; --ink:#EEEDFA; --muted:#9C99BD; --card:#181733; --line:#2A2850;
+    --accent:#8B8BFF; --accent-ink:#0E0D1F; --soft:#22204A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0D1F; --ink:#EEEDFA; --muted:#9C99BD; --card:#181733; --line:#2A2850;
+  --accent:#8B8BFF; --accent-ink:#0E0D1F; --soft:#22204A; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 1.15rem var(--display);letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;align-items:center;gap:6px}
+nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink);background:var(--soft)}
+#theme{border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;display:grid;place-items:center}
+@media(max-width:620px){nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:clamp(56px,11vw,128px) 0 clamp(40px,7vw,80px)}
+.hero h1{font:800 clamp(2.6rem,9.4vw,7rem)/.94 var(--display);letter-spacing:-.045em;margin:0;max-width:13ch}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}
+.hero h1 span:nth-child(3) i{animation-delay:.24s}
+.hero h1 span:nth-child(4) i{animation-delay:.36s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero p{max-width:52ch;color:var(--muted);font-size:1.2rem;margin:28px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px);transition:transform .15s}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:36px;padding:8px 14px;border-radius:999px;background:var(--soft);font-size:.92rem;font-weight:500}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#22A06B}
+
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0}
+h2{font:800 clamp(1.8rem,4.6vw,3rem)/1.05 var(--display);letter-spacing:-.035em;margin:0 0 32px}
+
+/* bento projects */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.card{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;min-height:230px;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card.wide{grid-column:span 4}
+.card.feature{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);min-height:300px}
+.card.feature .tags span{background:rgba(255,255,255,.18);color:inherit}
+.card.feature p{color:inherit;opacity:.88}
+.card h3{font:800 1.5rem/1.1 var(--display);letter-spacing:-.025em;margin:0}
+.card.feature h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+.card p{margin:0;color:var(--muted);font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{padding:4px 11px;border-radius:999px;background:var(--soft);font-size:.82rem;font-weight:500}
+@media(max-width:820px){.card,.card.wide{grid-column:span 6}.card.feature{min-height:240px}}
+
+/* experience */
+.job{display:grid;grid-template-columns:150px 1fr;gap:8px 28px;padding:24px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job time{color:var(--muted);font-weight:500;font-size:.95rem;padding-top:3px}
+.job h3{font:800 1.3rem var(--display);letter-spacing:-.02em;margin:0}
+.job .co{color:var(--accent);font-weight:600}
+.job p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+@media(max-width:620px){.job{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.skill h3{font:800 1.05rem var(--display);margin:0 0 12px}
+.skill .tags{margin:0}
+
+/* contact */
+.contact a.big{font:800 clamp(1.6rem,6.4vw,4rem)/1.05 var(--display);letter-spacing:-.04em;text-decoration:none;word-break:break-word;border-bottom:4px solid var(--accent)}
+.contact a.big:hover{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+/* ===== animasi & efek ===== */
+main{position:relative;isolation:isolate;overflow-x:clip}
+.hero{position:relative}
+.aurora{position:absolute;top:0;left:0;right:0;height:min(100vh,900px);z-index:-1;pointer-events:none;filter:blur(80px);overflow:hidden;opacity:.34;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+:root[data-theme="dark"] .aurora{opacity:.45}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .aurora{opacity:.45}}
+.aurora i{position:absolute;border-radius:50%;animation:drift 16s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vmax;height:46vmax;left:-8%;top:-12%;background:var(--accent)}
+.aurora i:nth-child(2){width:36vmax;height:36vmax;right:-6%;top:4%;background:#FF7AC6;animation-duration:20s;animation-delay:-6s}
+.aurora i:nth-child(3){width:30vmax;height:30vmax;left:34%;top:30%;background:#35D0FF;animation-duration:24s;animation-delay:-11s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+.gears{position:absolute;right:0;bottom:clamp(20px,4vw,56px);width:clamp(120px,21vw,230px);z-index:-1}
+.spin{transform-box:fill-box;transform-origin:center;animation:turn 26s linear infinite}
+.spin.rev{animation-direction:reverse;animation-duration:16s}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:760px){.gears{display:none}}
+.hero .roles{color:var(--ink);font-weight:600;margin-top:16px;min-height:1.6em}
+#typed{color:var(--accent)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:slide 45s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{margin-right:12px;padding:8px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:800 1.05rem var(--display);letter-spacing:-.01em;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+.statbar{padding-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.stat b{display:block;font:800 clamp(2.2rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.04em;color:var(--accent);margin-bottom:6px}
+.stat span{color:var(--muted);font-size:.95rem}
+.card{position:relative;overflow:hidden}
+.card>*{position:relative}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card.feature::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%)}
+a.card:hover::before{opacity:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+#progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),#FF7AC6);z-index:40}
+@media(prefers-reduced-motion:reduce){.hero h1 span i{animation:none}html{scroll-behavior:auto}.card,.btn{transition:none}.aurora i,.spin,.track,.caret{animation:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap bar">
+  <a class="logo" href="#top" id="logo"></a>
+  <nav>
+    <a class="hide-sm" href="#work">Work</a>
+    <a class="hide-sm" href="#experience">Experience</a>
+    <a class="hide-sm" href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero">
+    <svg class="gears" viewBox="0 0 300 250" aria-hidden="true"><g transform="translate(110 120)"><g class="spin"><circle r="70" fill="none" stroke="var(--ink)" stroke-width="16" stroke-dasharray="18.3 18.3"/><circle r="60" fill="none" stroke="var(--ink)" stroke-width="8"/><circle r="20" fill="none" stroke="var(--ink)" stroke-width="8"/></g></g><g transform="translate(222 170)"><g class="spin rev"><circle r="44" fill="none" stroke="var(--accent)" stroke-width="14" stroke-dasharray="17.3 17.3"/><circle r="36" fill="none" stroke="var(--accent)" stroke-width="7"/><circle r="12" fill="none" stroke="var(--accent)" stroke-width="7"/></g></g></svg>
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+    <p class="roles">Right now I’m building <b id="typed"></b><span class="caret"></span></p>
+    <div class="cta">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" id="cv" href="#" target="_blank" rel="noopener">Download CV</a>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+  <section class="statbar"><div class="wrap"><div class="stats" id="stats"></div></div></section>
+  <section id="work"><div class="wrap"><h2>Selected work</h2><div class="bento" id="projects"></div></div></section>
+  <section id="experience"><div class="wrap"><h2>Where I’ve worked</h2><div id="jobs"></div></div></section>
+  <section id="skills"><div class="wrap"><h2>What I work with</h2><div class="skills" id="skillList"></div></div></section>
+  <section id="contact" class="contact"><div class="wrap"><h2>Let’s build something</h2><a class="big" id="email"></a><div class="links" id="links"></div></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ============================================================
+   EDIT DI SINI AJA, sis. Semua isi website ada di blok DATA ini.
+   Ganti teks di dalam tanda kutip, jangan hapus koma/kurung.
+   Mau nambah proyek? Copy satu blok { ... }, tempel, ganti isinya.
+   ============================================================ */
+const DATA = {
+  name: "Nurul Aini Fauziah",
+  headline: ["I build robots", "that take over", "repetitive or", "boring tasks."],   // 3 baris di hero
+  intro: "RPA developer in Jakarta with a Computer Science degree from Gunadarma University. I build UiPath robots that take repetitive finance and operations work off people’s plates.",
+  status: "",           // kosongin "" kalau ga mau ditampilin
+  roles: ["UiPath robots", "bank automations", "OCR workflows", "data visualizations"],   // teks yang diketik di hero
+  stats: [                                       // angka yang jalan naik pas di-scroll
+    { value: 5, suffix: "+", label: "Years building RPA" },
+    { value: 7, label: "Banks automated" },
+    { value: 40, suffix: "+", label: "Automations built" },
+    { value: 7, label: "Certifications" }
+  ],
+  cv: "CV_Nurul_Aini_Fauziah.pdf",                                       // link PDF CV lu
+  email: "nurulainifauziah99@gmail.com",
+  links: [
+    { label: "GitHub", url: "https://github.com/nurulainifauziah99" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/nurul-aini-fauziah" }
+  ],
+  projects: [                                    // proyek pertama otomatis jadi kartu utama
+    { title: "Bank Mutation Download", desc: "A robot that downloads bank mutation statements from 7 banks for the finance team, so nobody has to log in to each bank by hand.", tags: ["UiPath", "Finance", "Automation"], size: "wide" },
+    { title: "SMS Reconciliation", desc: "Reconciles SMS records from the providers XL and Jatis, with files fetched over SFTP.", tags: ["UiPath", "SFTP"] },
+    { title: "HCPay", desc: "Automation for the HCPay process, planned and tracked in Jira.", tags: ["UiPath", "Jira"] },
+    { title: "SA Hiring with OCR", desc: "Automates parts of the hiring process by reading documents with OCR, so recruiters spend less time on manual data entry.", tags: ["UiPath", "OCR", "Agile Scrum"], size: "wide" }
+  ],
+  jobs: [
+    { period: "Sep 2022 – Now", role: "RPA Developer", company: "Home Credit Indonesia", desc: "Building automation for finance and operations in an Agile Scrum team: bank statement downloads, SMS reconciliation, HCPay, and hiring with OCR." },
+    { period: "Oct 2021 – Sep 2022", role: "RPA Software Engineer", company: "PT. Next Generation Wave", desc: "Designed attended and unattended UiPath robots for financial-sector clients, and spent 5 months as a consultant and tutor at a state-owned company." },
+    { period: "Aug – Sep 2021", role: "Research and Development Data", company: "KAS Consulting", desc: "Analyzed internal and external data, built data visualizations, and explained the costs and benefits of machine learning to non-technical audiences." },
+    { period: "May 2019 – Jul 2020", role: "Student Tutor", company: "Uncle Joe", desc: "Planned lessons, reviewed the curriculum, and found new ways to present material so students understood it better." }
+  ],
+  skills: [
+    { group: "Automation", items: ["UiPath", "Attended robots", "Unattended robots", "OCR", "Agile Scrum"] },
+    { group: "Languages", items: ["Python", "Visual Basic", "SQL / MySQL", "Java", "HTML"] },
+    { group: "Data & ML", items: ["Machine Learning", "Jupyter", "Google Colab", "Tableau", "Power BI"] },
+    { group: "Tools", items: ["Jira", "Excel", "Google Sheets"] },
+    { group: "Certifications", items: ["UiPath RPA Developer Advanced", "UiPath RPA Developer Foundation", "Machine Learning Specialization (Coursera)", "Fundamental SQL (Progate)"] }
+  ]
+};
+/* ===================== bawah ini kode render, ga perlu diubah ===================== */
+const $ = id => document.getElementById(id);
+const tags = a => `<div class="tags">${a.map(t => `<span>${t}</span>`).join("")}</div>`;
+document.title = `${DATA.name} – RPA Developer`;
+$("logo").textContent = DATA.name;
+$("headline").innerHTML = DATA.headline.map(l => `<span><i>${l}</i></span>`).join("");
+$("intro").textContent = DATA.intro;
+$("cv").href = DATA.cv;
+DATA.status ? $("status").textContent = DATA.status : $("status").remove();
+$("projects").innerHTML = DATA.projects.map((p, i) =>
+  `<${p.url ? "a" : "div"} class="card ${i === 0 ? "feature wide" : ""} ${p.size === "wide" && i ? "wide" : ""}" ${p.url ? `href="${p.url}" target="_blank" rel="noopener"` : ""}><h3>${p.title}</h3><p>${p.desc}</p>${tags(p.tags)}</${p.url ? "a" : "div"}>`).join("");
+$("jobs").innerHTML = DATA.jobs.map(j =>
+  `<div class="job"><time>${j.period}</time><div><h3>${j.role} <span class="co">${j.company}</span></h3><p>${j.desc}</p></div></div>`).join("");
+$("skillList").innerHTML = DATA.skills.map(s => `<div class="skill"><h3>${s.group}</h3>${tags(s.items)}</div>`).join("");
+$("email").textContent = DATA.email; $("email").href = "mailto:" + DATA.email;
+$("links").innerHTML = DATA.links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("");
+$("foot").textContent = `© ${new Date().getFullYear()} ${DATA.name}`;
+
+/* ===== animasi: marquee, counter, ketik, reveal, spotlight, progress ===== */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("stats").innerHTML = DATA.stats.map(s => `<div class="stat"><b data-to="${s.value}" data-suffix="${s.suffix || ""}">0</b><span>${s.label}</span></div>`).join("");
+const chips = DATA.skills.filter(s => s.group !== "Certifications").flatMap(s => s.items).map(t => `<span>${t}</span>`).join("");
+$("track").innerHTML = chips + chips;
+
+const count = el => {
+  const to = +el.dataset.to, suf = el.dataset.suffix;
+  if (calm) { el.textContent = to + suf; return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(f); })(t0);
+};
+
+(function () {
+  const el = $("typed"), w = DATA.roles;
+  if (calm) { el.textContent = w[0]; return; }
+  let i = 0, j = 0, del = false;
+  (function tick() {
+    const s = w[i]; j += del ? -1 : 1; el.textContent = s.slice(0, j);
+    let d = del ? 35 : 70;
+    if (!del && j === s.length) { del = true; d = 1400; } else if (del && j === 0) { del = false; i = (i + 1) % w.length; d = 350; }
+    setTimeout(tick, d);
+  })();
+})();
+
+const targets = document.querySelectorAll("h2, .card, .job, .skill, .stat");
+if ("IntersectionObserver" in window && !calm) {
+  targets.forEach(el => { el.classList.add("rv"); el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.09 + "s"); });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in");
+    const n = el.querySelector("[data-to]"); if (n) count(n);
+    io.unobserve(el);
+    setTimeout(() => el.classList.remove("rv", "in"), 1200);
+  }), { threshold: .15 });
+  targets.forEach(el => io.observe(el));
+} else document.querySelectorAll("[data-to]").forEach(count);
+
+document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+}));
+
+const bar = $("progress");
+addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+}, { passive: true });
+
+/* theme toggle: ngikutin sistem, bisa di-override manual */
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+$("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
